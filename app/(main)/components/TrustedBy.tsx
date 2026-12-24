@@ -16,23 +16,24 @@ type TrustedByProps = {
   secondsPerLogo?: number;
 };
 
-// Replace the logo paths with your own files in /public/logos
 const defaultClients: ClientLogo[] = [
   { name: "MTL", logo: "/img/logos/logo-mango.png" },
-  { name: "A1C", logo: "/img/logos/purple-logo.jpg" },
-  { name: "Raima Travel", logo: "/img/logos/platinum.png" },
+  { name: "A1C", logo: "/img/logos/logo-a1c.png" },
+  { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
   { name: "BAIL", logo: "/img/logos/logo-bail.jpeg" },
 ];
 
 function LogoCard({ client }: { client: ClientLogo }) {
   const content = client.logo ? (
-    <Image
-      src={client.logo}
-      alt={client.name}
-      width={160}
-      height={64}
-      className="h-16 w-auto max-w-40 object-contain"
-    />
+    <div className="relative h-16 w-40">
+      <Image
+        src={client.logo}
+        alt={client.name}
+        fill
+        sizes="160px"
+        className="object-contain"
+      />
+    </div>
   ) : (
     <span className="px-4 text-center text-base font-semibold text-gray-800">
       {client.name}
@@ -96,12 +97,12 @@ export default function TrustedBy({
           className="tb-track flex w-max gap-6 pr-6"
           style={{ "--tb-duration": duration } as React.CSSProperties}
         >
-          {clients.map((client) => (
-            <LogoCard key={client.name} client={client} />
+          {clients.map((client, index) => (
+            <LogoCard key={`${client.name}-${index}`} client={client} />
           ))}
           {/* Second copy makes the loop seamless */}
-          {clients.map((client) => (
-            <div key={`${client.name}-copy`} aria-hidden="true">
+          {clients.map((client, index) => (
+            <div key={`${client.name}-copy-${index}`} aria-hidden="true">
               <LogoCard client={{ ...client, href: undefined }} />
             </div>
           ))}
