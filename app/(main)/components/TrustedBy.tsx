@@ -18,9 +18,10 @@ type TrustedByProps = {
 
 const defaultClients: ClientLogo[] = [
   { name: "MTL", logo: "/img/logos/logo-mango.png" },
-  { name: "A1C", logo: "/img/logos/logo-a1c.png" },
-  { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
+  { name: "Purple", logo: "/img/logos/purple-logo.jpg" },
+  { name: "Platinum", logo: "/img/logos/platinum.png" },
   { name: "BAIL", logo: "/img/logos/logo-bail.jpeg" },
+  { name: "MEV", logo: "/img/logos/logo-mev.jpg" },
 ];
 
 function LogoCard({ client }: { client: ClientLogo }) {
