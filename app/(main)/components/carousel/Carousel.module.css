@@ -1,0 +1,272 @@
+.carousel {
+  --lime: #84cc16;
+  --ink: #0f172a;
+
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* All slides share one grid cell, so the height never jumps. */
+.viewport {
+  display: grid;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 32rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+
+/* Same oval and battery charge effect as the navbar button. */
+@property --oval {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.26s linear;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  --oval: 0px;
+  clip-path: ellipse(var(--oval) calc(var(--oval) * 0.6) at 50% 50%);
+  transition: --oval 0.26s linear;
+}
+
+.button:hover,
+.button:focus-visible {
+  color: #3f6212;
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  --oval: 9rem;
+}
+
+/* Battery body with its terminal nub. */
+.cells {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.cells::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.cells span {
+  width: 4px;
+  height: 9px;
+  border-radius: 1px;
+  background: rgb(128 140 150 / 0.4);
+  transition: background-color 0.15s;
+}
+
+.button:hover .cells span,
+.button:focus-visible .cells span {
+  background: var(--lime);
+}
+
+.button:hover .cells span:nth-child(2),
+.button:focus-visible .cells span:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.button:hover .cells span:nth-child(3),
+.button:focus-visible .cells span:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.button:hover .cells span:nth-child(4),
+.button:focus-visible .cells span:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.media {
+  position: relative;
+  height: 16rem;
+}
+
+.image {
+  object-fit: contain;
+}
+
+/* Text rises and the image slides in when a slide becomes active. */
+.active .content > * {
+  animation: rise 0.7s both;
+}
+
+.active .content > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.active .content > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.active .media {
+  animation: slideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 1rem 1.5rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.bars {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bar {
+  padding-block: 1rem;
+  cursor: pointer;
+}
+
+/* The active bar charges up; when full, the next slide shows. */
+.track {
+  display: block;
+  width: 2.5rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.25);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  animation: charge 6s linear forwards;
+}
+
+.button:focus-visible,
+.control:focus-visible,
+.bar:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .slide {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 30rem;
+    padding-inline: 2rem;
+  }
+
+  .media {
+    height: 24rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+@keyframes charge {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* No motion and no autoplay for people who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .button,
+  .button::before,
+  .cells span {
+    transition: none;
+  }
+
+  .active .content > *,
+  .active .media,
+  .fill {
+    animation: none;
+  }
+}

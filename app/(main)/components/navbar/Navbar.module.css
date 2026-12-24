@@ -1,0 +1,149 @@
+/* ---------- Request a Quote button ----------
+   Rest: solid lime button, dark text, empty four-cell battery.
+   Hover/focus: a white oval grows from the center, the text and
+   battery turn dark lime, and the cells charge one after another. */
+@property --quote-oval {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.quoteButton {
+  --brand: #84cc16; /* lime-500 */
+  --brand-ink: #0f172a; /* slate-900, readable on lime */
+  --brand-text: #3f6212; /* lime-800, readable on white */
+  --charge: #84cc16;
+  --oval-max: 9rem;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--brand);
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.26s linear;
+}
+
+.quoteButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  --quote-oval: 0px;
+  clip-path: ellipse(
+    var(--quote-oval) calc(var(--quote-oval) * 0.6) at 50% 50%
+  );
+  transition: --quote-oval 0.26s linear;
+}
+
+.quoteButton:hover,
+.quoteButton:focus-visible {
+  color: var(--brand-text);
+}
+
+.quoteButton:hover::before,
+.quoteButton:focus-visible::before {
+  --quote-oval: var(--oval-max);
+}
+
+.quoteButton:focus-visible {
+  outline: 2px solid var(--brand-text);
+  outline-offset: 3px;
+}
+
+/* Full-width variant: the oval must reach the far corners. */
+.quoteButtonFull {
+  --oval-max: 14rem;
+  max-width: 24rem;
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  padding-block: 0.9rem;
+  font-size: 1rem;
+}
+
+/* Battery body with its terminal nub. */
+.cells {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.cells::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.cells span {
+  width: 4px;
+  height: 9px;
+  border-radius: 1px;
+  background: rgb(15 23 42 / 0.2);
+  transition: background-color 0.15s;
+}
+
+.quoteButton:hover .cells span,
+.quoteButton:focus-visible .cells span {
+  background: var(--charge);
+}
+
+.quoteButton:hover .cells span:nth-child(2),
+.quoteButton:focus-visible .cells span:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.quoteButton:hover .cells span:nth-child(3),
+.quoteButton:focus-visible .cells span:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.quoteButton:hover .cells span:nth-child(4),
+.quoteButton:focus-visible .cells span:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+/* ---------- Dropdown entrance ---------- */
+.animateFadeIn {
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animateFadeIn {
+    animation: none;
+  }
+
+  .quoteButton,
+  .quoteButton::before,
+  .cells span {
+    transition: none;
+  }
+}
