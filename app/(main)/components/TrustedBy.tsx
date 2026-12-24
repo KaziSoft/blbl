@@ -19,8 +19,8 @@ type TrustedByProps = {
 // Replace the logo paths with your own files in /public/logos
 const defaultClients: ClientLogo[] = [
   { name: "MTL", logo: "/img/logos/logo-mango.png" },
-  { name: "A1C", logo: "/img/logos/logo-a1c.png" },
-  { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
+  { name: "A1C", logo: "/img/logos/purple-logo.jpg" },
+  { name: "Raima Travel", logo: "/img/logos/platinum.png" },
   { name: "BAIL", logo: "/img/logos/logo-bail.jpeg" },
 ];
 
