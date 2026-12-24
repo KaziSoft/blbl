@@ -125,6 +125,7 @@ export default function EvBatteriesPage() {
                     src={product.image}
                     alt={`${product.model} lithium battery`}
                     fill
+                    loading="eager"
                     sizes="160px"
                     className="object-contain"
                   />
